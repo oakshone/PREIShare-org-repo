@@ -18,15 +18,15 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 
 ## Pull request record
 
-- Pull request URL: REPLACE_WITH_YOUR_PULL_REQUEST_URL
-- Status: open
+- Pull request URL: [https://github.com/oakshone/PREIShare-org-repo/pull/4](https://github.com/oakshone/PREIShare-org-repo/pull/4)
+- Status: open 
 - Merged: no
 
 ## CI record
 
 - Workflow file: .github/workflows/pr-ci.yml
 - Result: Passed
-- Actions run URL: [https://github.com/oakshone/PREIShare-org-repo/pull/4](https://github.com/oakshone/PREIShare-org-repo/pull/4)
+- Actions run URL: https://github.com/oakshone/PREIShare-org-repo/actions/runs/46219518699
 
 ## Human learner note — do not paste this section into the AI review
 
