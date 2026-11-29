@@ -270,3 +270,23 @@ dependency audit). Check that list first; see `docs/ci/ci-scripts-notes.md`.*
 *PREIshare note: `docs/ci/branch-protection-checklist.md` hasn't been written yet, and branch
 protection isn't switched on for `main` (an open decision in `docs/ci/pipeline-design.md`). Until
 it is, nothing technically stops a merge, so this rule depends on the reviewer.*
+
+## Revision after the sample privacy review
+
+Added after the critique in docs/ci/sample-pr-review/critique-and-prompt-revision.md.
+This section does not replace the system instruction or the required output shape above.
+Edit this file only. Do not create a second prompt file.
+
+### Rules added for named gaps only
+- Gap from the critique: the privacy finding restated the code instead of copying a line from the change word for word.
+  - Rule added: in Evidence, copy at least one line from the change word for word, in backticks (for example `memberEmail: member.email,`). A description without a copied line is not evidence.
+- Gap from the critique: no second gap
+  - Rule added: none
+
+When you paste the standing system instruction into a new chat, paste this rule with it, right after the Evidence field.
+
+### Rules that must remain true
+- The assistant is an advisor only. It must not approve, merge, or say the change is ready to merge.
+- Every finding must include a quote from the change. No quote means no finding.
+- Use the required output shape already defined in this file. Do not add an Approve or Merge field.
+- Passing automatic checks are not permission to merge.
