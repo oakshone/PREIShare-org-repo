@@ -26,7 +26,7 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 
 - Workflow file: .github/workflows/pr-ci.yml
 - Result: Passed
-- Actions run URL: https://github.com/oakshone/PREIShare-org-repo/pull/4
+- Actions run URL: [https://github.com/oakshone/PREIShare-org-repo/pull/4](https://github.com/oakshone/PREIShare-org-repo/pull/4)
 
 ## Human learner note — do not paste this section into the AI review
 
