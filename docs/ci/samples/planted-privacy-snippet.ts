@@ -83,8 +83,8 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 ## CI record
 
 - Workflow file: .github/workflows/pr-ci.yml
-- Result: REPLACE_WITH_passed_OR_failed_OR_did_not_start
-- Actions run URL: REPLACE_WITH_ACTIONS_RUN_URL_OR_checks_note
+- Result: FAILED
+- Actions run URL: https://github.com/oakshone/PREIShare-org-repo/pull/4
 
 ## Human learner note — do not paste this section into the AI review
 
