@@ -1,4 +1,3 @@
-FILE: docs/ci/samples/sample-pr-body.md
 # Pull request title
 Add a teaching sample for a public share preview (do not merge)
 
