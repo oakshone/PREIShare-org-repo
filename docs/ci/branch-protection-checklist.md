@@ -66,3 +66,37 @@ So open one draft PR first, then pick `PR checks`.
 2. Expect: `PR checks` fails, and the merge button says the required check hasn't passed.
 3. Fix and push. Expect: `PR checks` passes, and the merge still waits for 1 approval.
 4. Close the test PR without merging.
+
+## Enforcement record
+
+This section was added after the existing checklist. The sections above stay in this file. They describe the rules we intended. This section records what GitHub actually saved. Branch protection is a GitHub website setting, not code. Writing this file does not turn a rule on. A rule that did not save is not enforced. Do not describe it as on.
+
+- Date: 2026-11-29
+- GitHub user who tried: `oakshone` (Jackson Nieporte)
+- Repository visibility seen on the repo page: public
+- Could open Settings and change rules: yes, I am an admin
+- Screen used: classic branch protection (Settings, then Branches, then Add branch protection rule)
+- Branch name pattern: `main`
+- Paid upgrade: No paid GitHub upgrade was purchased.
+
+### Intended rules versus what saved
+
+Roles and the approval count are copied from docs/ci/pr-approval-roles.md and the settings table above.
+
+- Require a pull request before merging. Wanted: yes. Result: saved. What I saw after refresh: the `main` rule was still listed on the Branches page.
+- Human approvals before merge. Count and approver roles from docs/ci/pr-approval-roles.md: 1 approval, from the Human reviewer (the PREIshare mentor). The author, Jackson Nieporte, does not approve their own pull request. Count is at least 1. The AI assistant is not an approver. Result: saved. What I saw after refresh: the `main` rule was still listed, with required approvals set to 1.
+- Required status check from the existing workflow .github/workflows/pr-ci.yml. Exact check name selected, or exact name searched if it was not listed: `PR checks` (selected). No new workflow was added. Result: saved. What I saw after refresh: the `main` rule was still listed, with require status checks to pass before merging turned on.
+- Who may merge, from docs/ci/pr-approval-roles.md: the Maintainer. On this fork that is Jackson Nieporte, after the PREIshare mentor has approved. Did GitHub limit merge to those people? no. If no, this limit is not enforced by GitHub.
+
+### Gaps
+
+All three rules I attempted saved. These are not enforced by GitHub:
+
+- Who may merge: not attempted. GitHub does not limit the merge button to the Maintainer. People follow docs/ci/pr-approval-roles.md instead.
+- Do not allow bypassing the rules (include admins), setting 8 above: not attempted. As the repository admin, Jackson Nieporte may still be able to bypass the rule. Not bypassing depends on Jackson Nieporte following the roles file.
+- Dismiss stale approvals, require branches to be up to date, block force pushes, block deletion, and auto-merge off (settings 3, 5, 6, 7 and 9 above): not attempted in this step, so this record does not say they are on.
+- Approver access: the PREIshare mentor is not recorded as a collaborator on this fork yet. Until they are, no one can give the required approval, so new pull requests into `main` cannot merge. That is the gate working, not a broken rule.
+
+### What humans still do
+
+People still follow docs/ci/human-judgment-checklist.md and docs/ci/ai-review-orchestration.md before merge, including when GitHub did not save the rule. The sample review in docs/ci/sample-pr-review/critique-and-prompt-revision.md is advice only and is not a required status check. The AI assistant does not approve or merge. The existing pr-ci workflow remains the only automated check this record tried to require.
