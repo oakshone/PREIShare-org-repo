@@ -1,4 +1,3 @@
-FILE: docs/ci/samples/planted-privacy-snippet.ts
 /**
  * Teaching fixture only.
  * This file is not part of the TanStack app.
