@@ -1,5 +1,3 @@
-
-FILE: docs/ci/samples/README.md
 # Privacy-review teaching sample
 
 This folder is a teaching fixture for pull-request review practice.
