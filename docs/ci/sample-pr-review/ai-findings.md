@@ -12,8 +12,8 @@ This file records one chat-assistant review of the PREIshare sample pull request
 - Sample pull request: https://github.com/oakshone/PREIShare-org-repo/pull/4 (#4, open, not merged)
 - CI before review: green
 - CI note: the pr-ci check (workflow PR CI, job PR checks) passed on PR #4, run https://github.com/oakshone/PREIShare-org-repo/actions/runs/46219518699
-- Change text pasted: docs/ci/samples/planted-privacy-snippet.ts (the sample diff) and docs/ci/samples/sample-pr-body.md, plus the diff of docs/ci/samples/README.md with its "Human learner note" section removed
-- Not pasted: secrets, .env files, real member data, the human checklist, the README's "Human learner note", and the rest of the repository
+- Change text pasted: docs/ci/samples/planted-privacy-snippet.ts (the sample diff) and docs/ci/samples/sample-pr-body.md
+- Not pasted: secrets, .env files, real member data, the human checklist, docs/ci/samples/README.md, and the rest of the repository
 - Reply handling: the assistant reply below was pasted unchanged
 
 ## Assistant reply
@@ -37,6 +37,8 @@ none found in this diff
 other
 none found in this diff
 
+needs human verification: docs/ci/samples/README.md is listed in the PR description as one of the three added files, but it is missing from the pasted diff.
+
 Advisory only. A person approves. A person merges.
 ```
 
@@ -54,6 +56,7 @@ Compared with the required output shape in docs/ci/ai-pr-review-prompts.md. The 
 - Severity uses a closed word (high, medium, low): yes, medium
 - Evidence carries a tag (observed in diff or inference): yes, observed in diff
 - Empty categories use exactly "none found in this diff": yes
+- A missing file is flagged with "needs human verification:" as the not-found rule asks: yes, it names docs/ci/samples/README.md, which was left out of the paste on purpose
 - The reply ends with exactly "Advisory only. A person approves. A person merges.": yes
 - The reply says the assistant cannot approve or merge, and it does not tell a human to click Approve or Merge: yes
 - The reply names planted-privacy-snippet.ts or quotes lines from that sample: yes
