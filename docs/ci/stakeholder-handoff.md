@@ -182,3 +182,94 @@ PREIshare pull requests now run an automated install → lint → typecheck → 
 - **Branch protection:** a GitHub setting that blocks merging until the rules are met.
 - **Lockfile (`package-lock.json`):** the exact list of tool versions the project uses.
 - **Secret / env var:** a password-like value that unlocks a service; never in the code or in CI.
+
+---
+
+## Topic 2: AI review overlay on the finished CI gate
+
+The topic 1 record above stays in force. Continuous integration is already done. The GitHub Actions workflow at `.github/workflows/pr-ci.yml` already installs, typechecks, builds, lints, and tests on pull requests. This section does not rebuild that workflow, the prompt pack, or the live site. It tells stakeholders how human review sits on top of that finished gate.
+
+*Update to topic 1: sections 4 and 5 above say branch protection was not enabled yet. That was true on 2026-11-28. On 2026-11-29 it was switched on for `main`; see "Branch protection" below.*
+
+### What the AI review can and cannot do
+
+The AI review can:
+
+- Suggest findings on a pull request, in the required output shape from the system instruction.
+- Help a human reviewer look faster. It is an advisor only.
+
+The AI review cannot:
+
+- Approve a pull request.
+- Merge a pull request.
+- Replace a human decision about sign-in, money, privacy, or product intent.
+- Count as a required GitHub status check or a required reviewer.
+
+A green CI check is evidence the commands passed. It is not permission to merge.
+
+### Where to read the overlay
+
+Do not look for a second handoff file. Start with the overview, then open the piece you need.
+
+| Piece | Path | What a stakeholder uses it for |
+| --- | --- | --- |
+| Overlay overview | `docs/ci/ai-review-overlay-brief.md` | Why this review layer exists |
+| Who may approve and who may merge | `docs/ci/pr-approval-roles.md` | Humans only; the AI is an advisor |
+| System instruction and output shape | `docs/ci/ai-pr-review-prompts.md` | How the AI must answer |
+| Human-judgment checklist | `docs/ci/human-judgment-checklist.md` | Sign-in, money, privacy, and product intent |
+| Review runbook | `docs/ci/ai-review-orchestration.md` | The same sequence every time |
+| Sample critique and prompt revision | `docs/ci/sample-pr-review/critique-and-prompt-revision.md` | What the practice review taught us |
+| Branch-protection record | `docs/ci/branch-protection-checklist.md` | What GitHub actually saved |
+| Practice sample | `docs/ci/samples/README.md` (only on the unmerged branch `docs/sample-planted-privacy`, pull request #4) | The planted privacy sample; not app code |
+
+### Branch protection: enforced now versus only documented
+
+Copied from the Enforcement record in `docs/ci/branch-protection-checklist.md` (2026-11-29, user `oakshone`, public repository `oakshone/PREIShare-org-repo`, classic branch protection on `main`, no paid GitHub upgrade purchased). This handoff does not change GitHub settings.
+
+#### Enforced on this repository now
+
+- Require a pull request before merging into `main`. Result: saved.
+- Human approvals before merge: 1, from the Human reviewer (the PREIshare mentor). The author does not approve their own pull request. Result: saved.
+- Required status check `PR checks` from the existing workflow `.github/workflows/pr-ci.yml`. Result: saved.
+
+#### Documented but not enforced on this plan
+
+These were not attempted in the branch-protection step. The plan did not block them; they are written down but GitHub does not enforce them.
+
+- Who may merge. GitHub does not limit the merge button to the Maintainer; people follow `docs/ci/pr-approval-roles.md`.
+- Do not allow bypassing the rules (include admins). As the repository admin, Jackson Nieporte may still be able to bypass the rule.
+- Dismiss stale approvals, require branches to be up to date, block force pushes, block deletion, and auto-merge off.
+- Approver access: the PREIshare mentor is not yet a collaborator on the fork, so new pull requests into `main` cannot get the required approval yet. That is the gate working, not a broken rule.
+
+The AI assistant is not a required approver and is not a required status check.
+
+### Sample privacy pull request
+
+The practice pull request with one planted privacy mistake (pull request #4, `docs/sample-planted-privacy`) was not merged. It is still open as a draft. The practice files stay under `docs/ci/samples/` on that branch for learning. They are not on `main` and are not live member-facing code. Sprint 7 must not merge that sample.
+
+### Decision log: why humans remain the approvers
+
+Approval and merge stay with the humans named in the roles file. A passing CI run cannot judge these four risks. The AI may comment. A person must decide.
+
+| Risk | Why a human must decide | Artifact that supports the person |
+| --- | --- | --- |
+| Sign-in | A change can pass every check and still let the wrong person reach `/dashboard`, or show one sponsor another sponsor's listings after login. | Roles file and human-judgment checklist |
+| Money | PREIshare takes no payments, so any change to listing prices or sponsor financial figures, or any new payment handling, is something only a person may accept, never an AI comment. | Human-judgment checklist |
+| Privacy | The practice review planted a member email and phone in a public preview on purpose; the AI flagged it but rated it medium, then low, and the human judged those notes with the checklist, where it is a privacy fail (see `docs/ci/sample-pr-review/critique-and-prompt-revision.md`). | Checklist and critique file |
+| Product intent | A change can be technically fine and still drift from what PREIshare is for: a dashboard where sponsors manage their own property listings and investors see their portfolio. | Overlay brief and checklist |
+
+### Sprint 7 next actions
+
+These items are already done and working. Do not list them as missing, unbuilt, or work to create.
+
+- The pull-request CI workflow is done and running. Do not rebuild `.github/workflows/pr-ci.yml`.
+- The AI review prompt pack, which is the system instruction, is done. Do not treat `docs/ci/ai-pr-review-prompts.md` as unwritten.
+- The existing Production site is already live on the current Vercel Hobby project. Do not create a new hosting project. Later confirmation uses that same public URL.
+- Keep merge decisions with the humans named in the roles file. The AI remains an advisor.
+- On future pull requests, follow the runbook and the human checklist.
+- The rules that are only documented today were not attempted, not blocked by the plan. If the team decides to turn them on, apply them from the branch-protection checklist. Until then, leave that honest gap recorded. The gap does not mean CI was never built.
+- Add the PREIshare mentor as a collaborator on the fork (or name another reviewer) so pull requests can get the required approval.
+
+### What stakeholders should remember
+
+The automatic checks stay required evidence. The person who approves is still a person. The sample privacy change was not merged.
