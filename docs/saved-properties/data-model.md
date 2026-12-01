@@ -30,14 +30,14 @@
 | (none) | any | anon | no policy; privileges revoked |
 
 ## Second-pass review (Jackson Nieporte writes this, not the agent)
-- Reviewed SQL before apply:
-- Reviewer:
-- Date:
-- Problems sent back to the agent:
+- Reviewed SQL before apply: yes, compared line by line with the course comparison scaffold
+- Reviewer: Jackson Nieporte
+- Date: 2026-11-30
+- Problems sent back to the agent: none
 
 ## Apply status
-- Existing Supabase project label only (no URL with a key, no password):
-- Applied / Not applied yet:
+- Existing Supabase project label only (no URL with a key, no password): PREIshare (the existing development project, the same one recorded in docs/semantic-search-verification.md)
+- Applied / Not applied yet: Applied, 2026-11-30, by hand in the Supabase SQL Editor (no CLI). Read-only checks afterwards: the table exists with RLS on, 4 policies all use (user_id = auth.uid()), and it has 0 rows.
 - New Supabase project created: no
 
 ## Risks
