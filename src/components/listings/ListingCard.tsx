@@ -1,6 +1,7 @@
 // src/components/listings/ListingCard.tsx
 // Presentational card for one listing — props in, no secret env, no direct DB access.
 import type { ListingRow } from '../../server/listings'
+import { SavePropertyButton } from './SavePropertyButton'
 
 export type ListingCardProps = {
   listing: Pick<ListingRow, 'id' | 'title' | 'city' | 'status'>
@@ -26,6 +27,7 @@ export function ListingCard({ listing }: ListingCardProps) {
           {STATUS_LABELS[listing.status]}
         </span>
       </p>
+      <SavePropertyButton propertyId={listing.id} propertyTitle={listing.title} />
     </article>
   )
 }
