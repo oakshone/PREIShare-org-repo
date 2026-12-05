@@ -12,4 +12,5 @@ export const navConfig = [
   { label: 'Deals', to: '/dashboard/deals', title: 'Open deals' },
   { label: 'Listings', to: '/dashboard/listings', title: 'My listings' },
   { label: 'Profile', to: '/dashboard/profile', title: 'Profile' },
+  { label: 'Saved', to: '/saved', title: 'Saved properties' },
 ] as const satisfies readonly NavItem[]
