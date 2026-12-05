@@ -13,7 +13,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { PropertyMatch } from '../lib/property-search'
-import { SavePropertyButton } from '../components/listings/SavePropertyButton'
+import { SearchResults } from '../components/search/SearchResults'
 
 export const Route = createFileRoute('/search')({
   component: SearchPage,
@@ -25,17 +25,8 @@ type SearchState =
   | { status: 'error'; message: string; signInNeeded: boolean }
   | { status: 'done'; query: string; results: PropertyMatch[] }
 
-const SNIPPET_LENGTH = 160
-
 const inputClass =
   'w-full rounded-xl border border-(--line) bg-(--surface-strong) px-3 py-2.5 text-sm text-(--sea-ink)'
-
-/** First part of the description, cut at a word boundary. Shortens text only; never touches order or score. */
-function toSnippet(description: string): string {
-  if (description.length <= SNIPPET_LENGTH) return description
-  const cut = description.slice(0, SNIPPET_LENGTH)
-  return `${cut.slice(0, cut.lastIndexOf(' ')) || cut}…`
-}
 
 function SearchPage() {
   const [query, setQuery] = useState('')
@@ -142,29 +133,7 @@ function SearchPage() {
               {state.results.length} results for “{state.query}”, best match first. Score = similarity
               from the server (higher is closer; not a percentage).
             </p>
-            <ol className="m-0 flex list-none flex-col gap-3 p-0">
-              {state.results.map((match, index) => (
-                <li key={match.id} className="island-shell rounded-xl p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="m-0 text-lg font-semibold text-(--sea-ink)">
-                      {index + 1}. {match.title}
-                    </h2>
-                    <span className="text-sm text-(--sea-ink-soft) tabular-nums">
-                      Score {match.similarity.toFixed(3)}
-                    </span>
-                  </div>
-                  <p className="m-0 mt-1 text-sm leading-6 text-(--sea-ink-soft)">
-                    {toSnippet(match.description)}
-                  </p>
-                  {match.city ? (
-                    <p className="m-0 mt-1 text-xs text-(--sea-ink-soft)">{match.city}</p>
-                  ) : null}
-                  <div className="mt-2">
-                    <SavePropertyButton propertyId={match.id} propertyTitle={match.title} />
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <SearchResults results={state.results} />
           </>
         )}
       </section>
