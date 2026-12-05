@@ -5,7 +5,8 @@
 //   saveProperty({ data: { propertyId } })        → { ok: true, saved } | { ok: false, error }
 //   removeSavedProperty({ data: { propertyId } }) → { ok: true, removed } | { ok: false, error }
 // Failures come back as a returned result (ok: false), not a thrown error. try/catch is only for
-// the network call itself failing.
+// the network call itself failing. The alert always shows a fixed sentence, never result.error,
+// so no server or database wording reaches the screen.
 //
 // Sends ONLY the property id. Never a user id: the server takes the owner from the session and
 // refuses a user id from the browser. No Supabase client here, no env values, no service-role key.
@@ -14,6 +15,9 @@
 // Not placed on any card or page yet.
 import { useState } from 'react'
 import { removeSavedProperty, saveProperty } from '../../server/saved-properties'
+
+const UPDATE_FAILED =
+  'We could not update your shortlist. Nothing was changed. Please try again.'
 
 export type SavePropertyButtonProps = {
   /** id of the row in public.properties (not the saved_properties row id). */
@@ -43,7 +47,7 @@ export function SavePropertyButton({
       if (saved) {
         const result = await removeSavedProperty({ data: { propertyId } })
         if (!result.ok) {
-          setError(result.error)
+          setError(UPDATE_FAILED)
           return
         }
         // removed: false means there was nothing to remove, so it isn't saved either way.
@@ -52,7 +56,7 @@ export function SavePropertyButton({
       } else {
         const result = await saveProperty({ data: { propertyId } })
         if (!result.ok) {
-          setError(result.error)
+          setError(UPDATE_FAILED)
           return
         }
         setSaved(true)
