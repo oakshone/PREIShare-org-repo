@@ -13,6 +13,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { PropertyMatch } from '../lib/property-search'
+import { SavePropertyButton } from '../components/listings/SavePropertyButton'
 
 export const Route = createFileRoute('/search')({
   component: SearchPage,
@@ -158,6 +159,9 @@ function SearchPage() {
                   {match.city ? (
                     <p className="m-0 mt-1 text-xs text-(--sea-ink-soft)">{match.city}</p>
                   ) : null}
+                  <div className="mt-2">
+                    <SavePropertyButton propertyId={match.id} propertyTitle={match.title} />
+                  </div>
                 </li>
               ))}
             </ol>
