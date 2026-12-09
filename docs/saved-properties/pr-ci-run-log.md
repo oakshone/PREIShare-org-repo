@@ -54,9 +54,9 @@ No earlier failure.
 ## Log commit after the green feature run
 Pushing this file starts another pr-ci run. Do not pretend this log commit is the feature SHA above.
 
-- Log commit SHA: not yet committed (fill in after committing and pushing this file)
-- Newest `PR checks` run after the log push: not yet run (fill in the run URL after the push)
-- Newest `PR checks` result: not yet known (fill in after the run finishes)
+- Log commit SHA: f50f39774f926d60ef8cf59f390030727c7306b1 (`f50f397`, "Add saved properties pr-ci run log")
+- Newest `PR checks` run after the log push: https://github.com/oakshone/PREIShare-org-repo/actions/runs/48198689568 (event `pull_request`, a push to the open pull request; started 2026-12-09 00:44:19 UTC)
+- Newest `PR checks` result: passed
 
 ## Plain-language note
 The automatic checks ran once, when the pull request was opened, on commit a6b5039, and every step passed on the first try. That means the code installs, follows the lint rules, type-checks, passes the existing self-check, and builds. It does not mean a person has reviewed it, that the ownership test ran, or that anything is on the Production URL.
