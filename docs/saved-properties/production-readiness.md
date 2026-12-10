@@ -13,7 +13,11 @@ Status: notes only. The shortlist is not live on Production until topic 2 merges
 - Production URL: see `docs/vercel-hobby-setup.md` (the "Vercel Production URL" row). It is not copied here; this note and the verification checklist keep live project URLs in that one file.
 - Use this stable Production URL for later checks. Do not use localhost, a Vercel dashboard URL, or a Preview URL (an address that includes a branch name or a long git hash).
 - `docs/vercel-hobby-setup.md` still carries a note to confirm the URL is current after the Nitro fix redeploys. Confirm it during the topic 2 check.
-- What I saw when I opened that URL today: `not checked`
+- What I saw when I opened that URL on 2026-12-09:
+  - First, signed out in an incognito window: the PREIshare app loaded (home and `/auth/login` returned HTTP 200), but sign-in showed "Sign-in isn't available yet. The site isn't connected to its account service." That sentence comes from `src/routes/auth/login.tsx` when `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` is empty in the build. The Vercel project had no environment variables.
+  - Fix (dashboard only, no code change): added the environment variable names in Vercel → Settings → Environment Variables with Production ticked (see `docs/env-var-checklist.md`, section 5), then redeployed the current Production deployment of `main`. No new Vercel project.
+  - After the redeploy: signed in with my existing account in an incognito window. The app works as before. Saved Properties (`/saved`, the Save buttons) is not there yet, as expected: pull request 7 is not merged, so Production still runs the old `main`.
+  - This is not the topic 2 deploy check. That check waits for the merge (`docs/saved-properties/production-deploy-check.md`).
 
 ## What "healthy Production" means
 
