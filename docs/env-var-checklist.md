@@ -6,6 +6,7 @@
   - `docs/setup/supabase-env-checklist.md`: full setup, Vercel, and code steps
   - `docs/data-model/property-listings-schema.md`: RLS and server-vs-browser map
 - **Status (2026-10-19):** Supabase is **not provisioned**. No real values exist yet, and no code reads these variables.
+- **Update (2026-12-09):** Supabase (PREIshare) is in use, values live in the local `.env`, and Vercel Production now has its own copy. See section 5.
 
 ## 1. Placeholders only
 
@@ -64,3 +65,18 @@ Quick check: `grep -nE '^[A-Z_]+=.+' .env.example` should print nothing.
 - [ ] No `.env` or `.env.*` file (other than `.env.example`) appears in `git status` or `git diff --cached --name-only`.
 - [ ] Any new `VITE_` variable is genuinely meant to be public.
 - [ ] If a real value was ever committed or pasted: **rotate it in Supabase first**, then remove it (see `docs/setup/supabase-env-checklist.md`, section 8).
+
+## 5. Vercel Production record (2026-12-09)
+
+Names only. No values are written here.
+
+- **Problem seen:** on the stable Production URL, sign-in showed "Sign-in isn't available yet. The site isn't connected to its account service." The Vercel project had **no** environment variables. The values had only ever been set in the local `.env`, which never leaves the computer.
+- **Fix:** in Vercel → Settings → Environment Variables, with **Production** ticked, I added:
+  - `VITE_SUPABASE_URL` (client-safe)
+  - `VITE_SUPABASE_ANON_KEY` (client-safe)
+  - `SUPABASE_URL` (server-only)
+  - `SUPABASE_ANON_KEY` (server-only)
+  - `OPENAI_API_KEY` (server-only, secret; for search and More like this)
+- **Not added to Vercel:** `SUPABASE_SERVICE_ROLE_KEY` and `DATABASE_URL`. The app does not use them.
+- **Redeployed** the current Production deployment of `main`, because `VITE_` values are baked in at build time.
+- **Result:** signed in on the stable Production URL in an incognito window with an existing account. Sign-in works.
