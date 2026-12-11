@@ -5,6 +5,7 @@
 //   supabase/migrations/20250321000100_sponsor_profiles.sql
 //   supabase/migrations/20250315000000_enable_pgvector_properties.sql
 //   supabase/migrations/20250315000001_match_properties_function.sql
+//   supabase/migrations/20260415000000_saved_properties.sql
 // When the CLI is adopted, replace this file with `supabase gen types typescript`.
 // If a migration changes a column, update this file in the same change.
 //
@@ -98,6 +99,30 @@ export type Database = {
           city?: string | null
           price?: number | null
           embedding?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      saved_properties: {
+        Row: {
+          id: string
+          /** The investor's auth account id. RLS: every policy is user_id = auth.uid(). */
+          user_id: string
+          /** The saved row in properties. Not a copy of the listing. */
+          property_id: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          /** No database default. Only ever set on the server from the verified session. */
+          user_id: string
+          property_id: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          property_id?: string
           created_at?: string
         }
         Relationships: []
